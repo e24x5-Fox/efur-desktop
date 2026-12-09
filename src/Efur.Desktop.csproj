@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>eFur Desktop</AssemblyName>
+    <Version>0.20.4</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\eFur.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup><Resource Include="Assets\*.ttf"/><Resource Include="Assets\*.png"/><Resource Include="Assets\*.jpg"/><Resource Include="Assets\*.json"/></ItemGroup>
+  <ItemGroup><PackageReference Include="Magick.NET-Q8-x64" Version="15.1.0" /></ItemGroup>
+</Project>

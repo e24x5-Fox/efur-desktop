@@ -1,0 +1,40 @@
+<Application x:Class="Efur.Desktop.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Application.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Icons.xaml"/><ResourceDictionary Source="Chrome.xaml"/></ResourceDictionary.MergedDictionaries>
+   <SolidColorBrush x:Key="Surface" Color="#1E2227"/><SolidColorBrush x:Key="Bg" Color="#171B20"/><SolidColorBrush x:Key="Panel" Color="#1B2025"/>
+   <SolidColorBrush x:Key="Accent" Color="#CEB641"/><SolidColorBrush x:Key="Muted" Color="#DFCEA6"/>
+   <SolidColorBrush x:Key="MenuHover" Color="#004B6F"/><SolidColorBrush x:Key="BodyText" Color="#E3DCCC"/><SolidColorBrush x:Key="Tertiary" Color="#B6A680"/>
+   <FontFamily x:Key="Roboto">pack://application:,,,/Assets/#Roboto</FontFamily>
+   <FontFamily x:Key="Muli">pack://application:,,,/Assets/#Mulish</FontFamily>
+   <Style TargetType="Window"><Setter Property="Background" Value="{DynamicResource Bg}"/><Setter Property="Foreground" Value="{DynamicResource BodyText}"/><Setter Property="FontFamily" Value="{StaticResource Roboto}"/><Setter Property="FontSize" Value="14"/></Style>
+   <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+   <Style TargetType="Button">
+    <Setter Property="Foreground" Value="{DynamicResource BodyText}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="16,10"/><Setter Property="MinHeight" Value="40"/><Setter Property="Margin" Value="0"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="14"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="20"><Grid>
+     <VisualStateManager.VisualStateGroups><VisualStateGroup x:Name="CommonStates"><VisualStateGroup.Transitions><VisualTransition GeneratedDuration="0:0:0.12"/></VisualStateGroup.Transitions>
+      <VisualState x:Name="Normal"><Storyboard><DoubleAnimation Storyboard.TargetName="StateLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0"/></Storyboard></VisualState>
+      <VisualState x:Name="MouseOver"><Storyboard><DoubleAnimation Storyboard.TargetName="StateLayer" Storyboard.TargetProperty="Opacity" To="0.08" Duration="0"/></Storyboard></VisualState>
+      <VisualState x:Name="Pressed"><Storyboard><DoubleAnimation Storyboard.TargetName="StateLayer" Storyboard.TargetProperty="Opacity" To="0.18" Duration="0"/></Storyboard></VisualState>
+      <VisualState x:Name="Disabled"/>
+     </VisualStateGroup></VisualStateManager.VisualStateGroups>
+     <Border x:Name="StateLayer" Background="{TemplateBinding Foreground}" Opacity="0" CornerRadius="20" IsHitTestVisible="False"/><ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+    </Grid></Border><ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.35"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter TargetName="Chrome" Property="BorderThickness" Value="1"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+   </Style>
+   <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="{DynamicResource Accent}"/><Setter Property="Foreground" Value="#393000"/><Setter Property="FontWeight" Value="Medium"/></Style>
+   <Style x:Key="Outlined" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="BorderBrush" Value="#969080"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Foreground" Value="{DynamicResource Accent}"/></Style>
+   <Style x:Key="InformationButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="{DynamicResource Bg}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Tertiary}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Margin" Value="0,6,0,0"/>
+   </Style>
+   <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Width" Value="48"/><Setter Property="Height" Value="48"/><Setter Property="Padding" Value="12"/></Style>
+   <Style x:Key="DrawerButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Height" Value="48"/><Setter Property="Padding" Value="14,10"/><Setter Property="Margin" Value="10,0"/></Style>
+   <Style x:Key="MaterialSwitch" TargetType="ToggleButton"><Setter Property="Width" Value="52"/><Setter Property="Height" Value="32"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton"><Grid><Border x:Name="Track" Background="#665E54" CornerRadius="16"/><Ellipse x:Name="Knob" Fill="#D5D0C3" Width="24" Height="24" HorizontalAlignment="Left" Margin="4"/></Grid><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="{DynamicResource Accent}"/><Setter TargetName="Knob" Property="Fill" Value="#393000"/><Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="{DynamicResource Muted}"/><Setter TargetName="Track" Property="BorderThickness" Value="2"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+   <Style x:Key="PlayerSlider" TargetType="Slider"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider"><Grid Background="Transparent"><Track x:Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" IsDirectionReversed="{TemplateBinding IsDirectionReversed}"><Track.DecreaseRepeatButton><RepeatButton Command="{x:Static Slider.DecreaseLarge}"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="White" Height="3" VerticalAlignment="Center"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton><Track.IncreaseRepeatButton><RepeatButton Command="{x:Static Slider.IncreaseLarge}"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton"><Border Background="#777777" Height="3" VerticalAlignment="Center"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton><Track.Thumb><Thumb Width="12" Height="12"><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Fill="White"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+   <Style TargetType="TextBox"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource BodyText}"/><Setter Property="CaretBrush" Value="{DynamicResource Accent}"/><Setter Property="BorderBrush" Value="#969080"/><Setter Property="Padding" Value="14,14"/><Setter Property="Margin" Value="0,5,0,12"/></Style>
+   <Style TargetType="PasswordBox"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource BodyText}"/><Setter Property="CaretBrush" Value="{DynamicResource Accent}"/><Setter Property="BorderBrush" Value="#969080"/><Setter Property="Padding" Value="14,14"/><Setter Property="Margin" Value="0,5,0,12"/></Style>
+  </ResourceDictionary>
+ </Application.Resources>
+</Application>
