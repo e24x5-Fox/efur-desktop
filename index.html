@@ -1,5 +1,49 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eFur Desktop — Windows</title><meta name="description" content="An unofficial Windows client for eFur."><link rel="stylesheet" href="style.css"><style>.vt-ru{display:none}html[lang=ru] .vt-ru{display:inline}html[lang=ru] .vt-en{display:none}</style><header><a class="brand" href="#home"><span>✦</span> eFur • Desktop</a><select id="lang" aria-label="Language"></select></header><main id="home"><section class="hero"><div><p class="eyebrow">WINDOWS / x64</p><h1>eFur<br><em>Desktop.</em></h1><p id="desc"></p><a class="cta" id="download" href="https://github.com/e24x5-Fox/efur-desktop/releases/latest"></a><p class="status" id="status" role="status"></p><p class="status" id="virus-total">
-  <a href="https://www.virustotal.com/gui/file/d15120168b21add54207407cfadea92071a5ac6199592543f5fe5ca7a05c6465">VirusTotal · eFur Desktop 0.20.4 EXE · 1/68</a><br>
-  <span class="vt-ru" lang="ru">Zillya отметил файл как <code>Trojan.AgentAGen.Win64.28290</code>. Остальные 67 движков, выдавших результат, ничего не обнаружили.</span>
-  <span class="vt-en" lang="en">Zillya flagged the file as <code>Trojan.AgentAGen.Win64.28290</code>. The other 67 engines that returned a result reported no detection.</span>
-</p></div><figure><img src="profile.png" alt="eFur Desktop"><figcaption>eFur Desktop · Windows</figcaption></figure></section><section class="gallery"><h2 id="gallery"></h2><div><button data-img="feed.png"><img src="feed.png" alt="Feed"></button><button data-img="chat.png"><img src="chat.png" alt="Comments"></button><button data-img="profile.png"><img src="profile.png" alt="Profile"></button></div></section></main><footer>eFur Desktop <a href="https://github.com/e24x5-Fox/efur-desktop">GitHub</a></footer><dialog><button id="close" aria-label="Close">×</button><img alt=""></dialog><script src="site.js" defer></script></html>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eFur Desktop — Windows</title><meta name="description" content="An unofficial Windows client for eFur."><link rel="stylesheet" href="style.css"><style>
+.vt-card {
+  max-width: 28rem;
+  margin-block-start: 1.25rem;
+  padding: .9rem 1rem;
+  border: 1px solid #f3bd6540;
+  border-inline-start: 3px solid #f3bd65;
+  border-radius: .75rem;
+  background: #261f28;
+}
+.vt-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .8rem;
+}
+.vt-card-link {
+  font-weight: 750;
+  text-underline-offset: .22em;
+}
+.vt-card-link:focus-visible { outline: 2px solid #f3bd65; outline-offset: 4px; }
+.vt-card-count {
+  padding: .2rem .55rem;
+  border-radius: .35rem;
+  background: #f3bd651c;
+  color: #ffd18a;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.vt-card p { margin: .45rem 0 0; font-size: .85rem; line-height: 1.45; }
+.vt-card code { overflow-wrap: anywhere; }
+.vt-ru { display: none; }
+html[lang=ru] .vt-ru { display: inline; }
+html[lang=ru] .vt-en { display: none; }
+</style><header><a class="brand" href="#home"><span>✦</span> eFur • Desktop</a><select id="lang" aria-label="Language"></select></header><main id="home"><section class="hero"><div><p class="eyebrow">WINDOWS / x64</p><h1>eFur<br><em>Desktop.</em></h1><p id="desc"></p><a class="cta" id="download" href="https://github.com/e24x5-Fox/efur-desktop/releases/latest"></a><p class="status" id="status" role="status"></p><aside class="vt-card" id="virus-total" aria-labelledby="vt-report">
+  <div class="vt-card-header">
+    <a class="vt-card-link" id="vt-report" href="https://www.virustotal.com/gui/file/d15120168b21add54207407cfadea92071a5ac6199592543f5fe5ca7a05c6465">VirusTotal <span aria-hidden="true">↗</span></a>
+    <span class="vt-card-count">
+      <span class="vt-ru" lang="ru">1 срабатывание из 68</span>
+      <span class="vt-en" lang="en">1 detection out of 68</span>
+    </span>
+  </div>
+  <p>
+    <span class="vt-ru" lang="ru">EXE версии 0.20.4. Zillya отметил файл как</span>
+    <span class="vt-en" lang="en">Version 0.20.4 EXE. Zillya flagged the file as</span>
+    <code dir="ltr">Trojan.AgentAGen.Win64.28290</code>.
+  </p>
+</aside></div><figure><img src="profile.png" alt="eFur Desktop"><figcaption>eFur Desktop · Windows</figcaption></figure></section><section class="gallery"><h2 id="gallery"></h2><div><button data-img="feed.png"><img src="feed.png" alt="Feed"></button><button data-img="chat.png"><img src="chat.png" alt="Comments"></button><button data-img="profile.png"><img src="profile.png" alt="Profile"></button></div></section></main><footer>eFur Desktop <a href="https://github.com/e24x5-Fox/efur-desktop">GitHub</a></footer><dialog><button id="close" aria-label="Close">×</button><img alt=""></dialog><script src="site.js" defer></script></html>
