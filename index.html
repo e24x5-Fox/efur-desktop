@@ -454,12 +454,7 @@
       transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .finale-card.revealed {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .finale-badge {
+.finale-badge {
       display: inline-block;
       padding: 6px 12px;
       border-radius: 6px;
@@ -682,6 +677,38 @@
       margin-block: .2em;
     }
     #download-count-note, .stats-note { font-size: .9rem; color: var(--dim); }
+    .finale { perspective: 1000px; }
+    .finale-card {
+      position: relative;
+      opacity: 1;
+      border: 1px solid var(--surface-3);
+      transform: translateY(var(--finale-travel, 0px)) rotateX(var(--finale-angle, 0deg));
+      transform-origin: center top;
+      transition: none;
+    }
+    .finale-card::before {
+      position: absolute;
+      inset: -1px 14% auto;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      content: "";
+      transform: scaleX(var(--finale-line, 1));
+    }
+    .finale-icon {
+      display: block;
+      margin: 0 auto 15px;
+      object-fit: contain;
+      translate: 0 var(--finale-paw-travel, 0px);
+    }
+    .finale .cta-download { translate: 0 var(--finale-button-travel, 0px); }
+    .finale-card:focus-within, .finale-card:focus-within .finale-icon,
+    .finale-card:focus-within .cta-download { transform: none; translate: none; }
+    .finale-card:focus-within::before { transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .finale-icon, .finale .cta-download { translate: none; }
+      .finale-card::before { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -813,6 +840,7 @@
     </section>
     <section class="finale" id="download">
       <div class="finale-card" id="finale-card">
+        <img class="finale-icon" src="./assets/paw.png" width="56" height="56" alt="" />
         <div class="finale-badge" id="finale-ver">WINDOWS x64</div>
         <h2 data-i18n="fin_title">Скачать eFur Desktop</h2>
         <p class="sub" data-i18n="fin_sub">
@@ -1121,7 +1149,17 @@
         stage.style.transform = ""; stage.style.removeProperty("--screen-offset");
       }
       const finale = byId("finale-card");
-      if (finale.getBoundingClientRect().top < window.innerHeight * 0.85) finale.classList.add("revealed");
+      const finaleBounds = finale.parentElement.getBoundingClientRect();
+      const entry = clamp((window.innerHeight - finaleBounds.top + y - smoothY) / (window.innerHeight * 0.72), 0, 1);
+      const arrival = entry * entry * (3 - 2 * entry);
+      const remaining = animate ? 1 - arrival : 0;
+      const travelScale = wide ? 1 : 0.55;
+      const focus = finale.matches(":focus-within");
+      finale.style.setProperty("--finale-travel", (focus ? 0 : remaining * travelScale) * 58 + "px");
+      finale.style.setProperty("--finale-paw-travel", remaining * travelScale * -42 + "px");
+      finale.style.setProperty("--finale-button-travel", remaining * travelScale * 23 + "px");
+      finale.style.setProperty("--finale-line", String(animate && !focus ? arrival : 1));
+      finale.style.setProperty("--finale-angle", (focus ? 0 : remaining * travelScale * 5) + "deg");
       if (smoothY !== y || (usePointer && (pointer.smoothX !== pointer.x || pointer.smoothY !== pointer.y))) queuePaint();
     }
 
