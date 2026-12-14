@@ -269,16 +269,7 @@
       background: var(--surface-2);
     }
 
-    .chapter-step {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .chapter h2 {
+.chapter h2 {
       font-size: 25px;
       line-height: 1.22;
       letter-spacing: -0.025em;
@@ -291,13 +282,7 @@
       margin-bottom: 16px;
     }
 
-    .chapter-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chapter-tags span {
+.chapter-tags span {
       font-family: var(--mono);
       font-size: 11px;
       padding: 5px 10px;
@@ -717,41 +702,18 @@
       <div class="walk-grid">
         <div class="chapters">
           <article class="chapter active" data-step="0">
-            <div class="chapter-step" data-i18n="ch1_step">01 · Профиль и навигация</div>
-            <h2 data-i18n="ch1_title">Весь eFur под рукой в одном боковом меню</h2>
-            <p data-i18n="ch1_desc">
-              Отслеживаемое, Новое, Тренды, Поиск, Чаты и Уведомления собраны в чистой боковой панели. Профиль отображает баннер, счётчики и сохраняет переносы строк в описании.
-            </p>
-            <div class="chapter-tags">
-              <span>@fixture</span>
-              <span data-i18n="ch1_t1">Счётчики подписок</span>
-              <span data-i18n="ch1_t2">Переключатель рейтинга</span>
-            </div>
+            <h2 data-i18n="ch1_title">Мой профиль</h2>
+            <p data-i18n="ch1_desc">Здесь видны баннер, описание и счётчики подписок, подписчиков и публикаций. Слева — меню разделов eFur.</p>
           </article>
 
           <article class="chapter" data-step="1">
-            <div class="chapter-step" data-i18n="ch2_step">02 · Лента и медиа</div>
-            <h2 data-i18n="ch2_title">Просмотрщик постов и галерей</h2>
-            <p data-i18n="ch2_desc">
-              Раздел «Новое» позволяет листать публикации и изображения стрелками с индикатором позиции (2 / 3), а кнопка «+» сразу открывает создание нового поста.
-            </p>
-            <div class="chapter-tags">
-              <span>← / →</span>
-              <span>2 / 3</span>
-              <span data-i18n="ch2_t1">Без лишних вкладок</span>
-            </div>
+            <h2 data-i18n="ch2_title">Лента «Новое»</h2>
+            <p data-i18n="ch2_desc">В ленте видны публикации и их описания. Под каждой записью можно поставить лайк или открыть комментарии.</p>
           </article>
 
           <article class="chapter" data-step="2">
-            <div class="chapter-step" data-i18n="ch3_step">03 · Комментарии</div>
-            <h2 data-i18n="ch3_title">Обсуждения и ответы в один клик</h2>
-            <p data-i18n="ch3_desc">
-              Чистый режим чтения комментариев с датами, иерархией веток и формой публикации ответа прямо под постом.
-            </p>
-            <div class="chapter-tags">
-              <span data-i18n="ch3_t1">Быстрый ответ</span>
-              <span data-i18n="ch3_t2">Ветки диалогов</span>
-            </div>
+            <h2 data-i18n="ch3_title">Комментарии к посту</h2>
+            <p data-i18n="ch3_desc">Вверху видно, к какой публикации относится обсуждение. Из списка можно открыть ветку ответов, а внизу — написать комментарий.</p>
           </article>
         </div>
 
@@ -766,7 +728,7 @@
               </div>
             </div>
             <div class="stage-footer-bar">
-              <span id="stage-label">01 / Мой профиль</span>
+              <span id="stage-label">Мой профиль</span>
               <span id="zoom-note" data-i18n="zoom_note">Клик — во весь экран</span>
             </div>
           </div>
@@ -859,20 +821,12 @@
         hero_kicker: "Неофициальный клиент для Windows",
         hero_sub: "Лента, чаты, комментарии и просмотр медиа в одном окне. Листайте вниз, чтобы посмотреть устройство клиента.",
         scroll_cue: "Листайте вниз",
-        ch1_step: "01 · Профиль и навигация",
-        ch1_title: "Весь eFur под рукой в одном боковом меню",
-        ch1_desc: "Отслеживаемое, Новое, Тренды, Поиск, Чаты и Уведомления собраны в чистой боковой панели. Профиль отображает баннер, счётчики и сохраняет переносы строк в описании.",
-        ch1_t1: "Счётчики подписок",
-        ch1_t2: "Переключатель рейтинга",
-        ch2_step: "02 · Лента и медиа",
-        ch2_title: "Просмотрщик постов и галерей",
-        ch2_desc: "Раздел «Новое» позволяет листать публикации и изображения стрелками с индикатором позиции (2 / 3), а кнопка «+» сразу открывает создание нового поста.",
-        ch2_t1: "Без лишних вкладок",
-        ch3_step: "03 · Комментарии",
-        ch3_title: "Обсуждения и ответы в один клик",
-        ch3_desc: "Чистый режим чтения комментариев с датами, иерархией веток и формой публикации ответа прямо под постом.",
-        ch3_t1: "Быстрый ответ",
-        ch3_t2: "Ветки диалогов",
+        ch1_title: "Мой профиль",
+        ch1_desc: "Здесь видны баннер, описание и счётчики подписок, подписчиков и публикаций. Слева — меню разделов eFur.",
+        ch2_title: "Лента «Новое»",
+        ch2_desc: "В ленте видны публикации и их описания. Под каждой записью можно поставить лайк или открыть комментарии.",
+        ch3_title: "Комментарии к посту",
+        ch3_desc: "Вверху видно, к какой публикации относится обсуждение. Из списка можно открыть ветку ответов, а внизу — написать комментарий.",
         zoom_note: "Клик — во весь экран",
         det_title: "Сделано для десктопа",
         det_sub: "Ничего лишнего — только быстрый доступ к ленте и общению.",
@@ -899,20 +853,12 @@
         hero_kicker: "Unofficial Windows Client",
         hero_sub: "Feed, chats, comments and media viewer in one window. Scroll down to explore the walkthrough.",
         scroll_cue: "Scroll down to explore",
-        ch1_step: "01 · Profile & Navigation",
-        ch1_title: "All of eFur within reach in one sidebar",
-        ch1_desc: "Following, New, Trends, Search, Chats and Notifications live in a clean sidebar. Profiles keep line breaks intact alongside banner art and stats.",
-        ch1_t1: "Follower counters",
-        ch1_t2: "Rating toggle",
-        ch2_step: "02 · Feed & Media",
-        ch2_title: "Post and gallery viewer",
-        ch2_desc: "Flip through the 'New' feed and media galleries with arrow controls and position counters (2 / 3), or hit '+' to publish right away.",
-        ch2_t1: "Zero tab clutter",
-        ch3_step: "03 · Comments",
-        ch3_title: "Clean comment threads & quick replies",
-        ch3_desc: "Distraction-free comment view with timestamps, clear hierarchy and an inline reply composer.",
-        ch3_t1: "One-click reply",
-        ch3_t2: "Threaded discussions",
+        ch1_title: "My profile",
+        ch1_desc: "See the banner, bio, and counts for following, followers, and posts. The sidebar provides access to other eFur sections.",
+        ch2_title: "New feed",
+        ch2_desc: "Browse posts and read their descriptions. Like a post or open its comments using the controls underneath.",
+        ch3_title: "Post comments",
+        ch3_desc: "The original post is shown at the top. Open replies from the comment list or write a comment at the bottom.",
         zoom_note: "Click to expand",
         det_title: "Built for desktop",
         det_sub: "No clutter — just fast access to art and conversations.",
@@ -937,8 +883,8 @@
     };
 
     const LABELS = {
-      ru: ["01 / Мой профиль", "02 / Лента «Новое» и медиа", "03 / Комментарии"],
-      en: ["01 / Profile", "02 / New Feed & Media", "03 / Comments"]
+      ru: ["Мой профиль", "Лента «Новое»", "Комментарии"],
+      en: ["Profile", "New feed", "Comments"]
     };
 
     const screenshots = {
