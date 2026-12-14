@@ -1,49 +1,1145 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>eFur Desktop — Windows</title><meta name="description" content="An unofficial Windows client for eFur."><link rel="stylesheet" href="style.css"><style>
-.vt-card {
-  max-width: 28rem;
-  margin-block-start: 1.25rem;
-  padding: .9rem 1rem;
-  border: 1px solid #f3bd6540;
-  border-inline-start: 3px solid #f3bd65;
-  border-radius: .75rem;
-  background: #261f28;
-}
-.vt-card-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .45rem .8rem;
-}
-.vt-card-link {
-  font-weight: 750;
-  text-underline-offset: .22em;
-}
-.vt-card-link:focus-visible { outline: 2px solid #f3bd65; outline-offset: 4px; }
-.vt-card-count {
-  padding: .2rem .55rem;
-  border-radius: .35rem;
-  background: #f3bd651c;
-  color: #ffd18a;
-  font-size: .82rem;
-  font-weight: 700;
-}
-.vt-card p { margin: .45rem 0 0; font-size: .85rem; line-height: 1.45; }
-.vt-card code { overflow-wrap: anywhere; }
-.vt-ru { display: none; }
-html[lang=ru] .vt-ru { display: inline; }
-html[lang=ru] .vt-en { display: none; }
-</style><header><a class="brand" href="#home"><span>✦</span> eFur • Desktop</a><select id="lang" aria-label="Language"></select></header><main id="home"><section class="hero"><div><p class="eyebrow">WINDOWS / x64</p><h1>eFur<br><em>Desktop.</em></h1><p id="desc"></p><a class="cta" id="download" href="https://github.com/e24x5-Fox/efur-desktop/releases/latest"></a><p class="status" id="status" role="status"></p><aside class="vt-card" id="virus-total" aria-labelledby="vt-report">
-  <div class="vt-card-header">
-    <a class="vt-card-link" id="vt-report" href="https://www.virustotal.com/gui/file/d15120168b21add54207407cfadea92071a5ac6199592543f5fe5ca7a05c6465">VirusTotal <span aria-hidden="true">↗</span></a>
-    <span class="vt-card-count">
-      <span class="vt-ru" lang="ru">1 срабатывание из 68</span>
-      <span class="vt-en" lang="en">1 detection out of 68</span>
-    </span>
-  </div>
-  <p>
-    <span class="vt-ru" lang="ru">EXE версии 0.20.4. Zillya отметил файл как</span>
-    <span class="vt-en" lang="en">Version 0.20.4 EXE. Zillya flagged the file as</span>
-    <code dir="ltr">Trojan.AgentAGen.Win64.28290</code>.
-  </p>
-</aside></div><figure><img src="profile.png" alt="eFur Desktop"><figcaption>eFur Desktop · Windows</figcaption></figure></section><section class="gallery"><h2 id="gallery"></h2><div><button data-img="feed.png"><img src="feed.png" alt="Feed"></button><button data-img="chat.png"><img src="chat.png" alt="Comments"></button><button data-img="profile.png"><img src="profile.png" alt="Profile"></button></div></section></main><footer>eFur Desktop <a href="https://github.com/e24x5-Fox/efur-desktop">GitHub</a></footer><dialog><button id="close" aria-label="Close">×</button><img alt=""></dialog><script src="site.js" defer></script></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="./assets/eFur.ico" type="image/x-icon" />
+  <title>eFur Desktop — Клиент для Windows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #171B20;
+      --surface-1: #1B2025;
+      --surface-2: #1E2227;
+      --surface-3: #343A40;
+      --text: #E3DCCC;
+      --muted: #DFCEA6;
+      --dim: #B6A680;
+      --accent: #CEB641; --on-accent: #393000; --hover: #343A40;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Тонкая линия прогресса прокрутки без свечения */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: var(--text);
+      z-index: 100;
+      opacity: 0.75;
+    }
+
+    /* Минималистичная верхняя навигация без обводок */
+    .hud-header {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 0 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hud-brand, .hud-right {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(27, 32, 37, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .hud-brand {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .hud-jump {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      transition: background 0.2s;
+    }
+
+    .hud-jump:hover { background: var(--surface-3); }
+
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 4px 7px;
+      border-radius: 5px;
+      transition: 0.15s;
+    }
+
+    .lang-btn.active {
+      color: var(--bg);
+      background: var(--text);
+    }
+
+    main { position: relative; z-index: 2; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= 1. ВХОД ================= */
+    .hero-stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 70px;
+      position: relative;
+    }
+
+    .paw-emblem {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 28px;
+      background: var(--surface-2);
+      color: var(--text);
+      will-change: transform;
+    }
+
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(48px, 8.5vw, 96px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.94;
+      margin-bottom: 22px;
+      color: var(--text);
+      will-change: transform, opacity;
+    }
+
+    .hero-title span {
+      color: var(--muted);
+    }
+
+    .hero-sub {
+      max-width: 520px;
+      font-size: clamp(16px, 2vw, 18px);
+      color: var(--muted);
+      margin-bottom: 48px;
+    }
+
+    /* Плавающие параллакс-метки без обводок и свечений */
+    .float-chip {
+      position: absolute;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface-1);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .chip-1 { top: 24%; left: 9%; }
+    .chip-2 { top: 29%; right: 10%; }
+    .chip-3 { bottom: 22%; left: 13%; }
+    .chip-4 { bottom: 25%; right: 12%; }
+
+    .scroll-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .wheel-track {
+      width: 20px;
+      height: 34px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      position: relative;
+    }
+
+    .wheel-track::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 7px;
+      width: 4px;
+      height: 7px;
+      margin-left: -2px;
+      border-radius: 3px;
+      background: var(--text);
+      animation: wheelBounce 1.7s infinite ease-in-out;
+    }
+
+    @keyframes wheelBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      70% { transform: translateY(13px); opacity: 0.15; }
+    }
+
+    /* ================= 2. ПРОХОДКА ПО ЭКРАНАМ ================= */
+    .walkthrough {
+      padding: 60px 0 110px;
+    }
+
+    .walk-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 32vh;
+      padding: 18vh 0 24vh;
+    }
+
+    .chapter {
+      padding: 28px;
+      border-radius: 16px;
+      background: var(--surface-1);
+      opacity: 0.28;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+    }
+
+    .chapter.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      background: var(--surface-2);
+    }
+
+    .chapter-step {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .chapter h2 {
+      font-size: 25px;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .chapter p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .chapter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chapter-tags span {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--surface-3);
+      color: var(--muted);
+    }
+
+    /* Закреплённый экран справа без обводок и свечений */
+    .sticky-stage-wrap {
+      position: sticky;
+      top: 15vh;
+      perspective: 1400px;
+    }
+
+    .stage-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 12px;
+      background: var(--surface-1);
+      border: 1px solid var(--surface-3);
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: zoom-in;
+    }
+
+    .stage-screen {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      aspect-ratio: 16 / 10;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      opacity: 0;
+      transform: scale(1.04) translateY(12px);
+      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-screen img.visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .stage-fallback {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+      display: none;
+    }
+
+    .stage-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px 4px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ================= 3. ПАРАЛЛАКС-ДЕТАЛИ ================= */
+    .details-band {
+      padding: 80px 0 120px;
+    }
+
+    .band-header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 60px;
+    }
+
+    .band-header h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .band-header p { color: var(--muted); font-size: 15.5px; }
+
+    .parallax-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .p-card {
+      padding: 28px;
+      border-radius: 16px;
+      background: var(--surface-1);
+      will-change: transform;
+    }
+
+    .p-card-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .p-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .p-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Монохромный переключатель рейтинга */
+    .mini-rating {
+      margin-top: 18px;
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 8px;
+      background: var(--bg);
+      gap: 4px;
+    }
+
+    .mini-r-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .mini-r-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 500;
+    }
+
+    /* ================= 4. ФИНАЛ — СКАЧАТЬ ================= */
+    .finale {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px 90px;
+    }
+
+    .finale-card {
+      width: 100%;
+      max-width: 720px;
+      padding: 54px 44px;
+      border-radius: 22px;
+      background: var(--surface-1);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(48px) scale(0.96);
+      transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finale-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .finale-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      margin-bottom: 22px;
+    }
+
+    .finale-card h2 {
+      font-size: clamp(32px, 5vw, 50px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .finale-card p.sub {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 460px;
+      margin: 0 auto 32px;
+    }
+
+    /* Чистая высококонтрастная кнопка без свечения и обводки */
+    .cta-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 17px 34px;
+      border-radius: 12px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .cta-download:hover {
+      background: var(--muted);
+      transform: translateY(-2px);
+    }
+
+    .finale-meta {
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Блок VirusTotal без рамок и зелёных лампочек */
+    .vt-box {
+      margin: 28px auto 0;
+      max-width: 500px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .vt-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .vt-body {
+      display: none;
+      padding: 0 16px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .vt-box[open] .vt-body { display: block; }
+
+    .vt-body code {
+      font-family: var(--mono);
+      color: var(--text);
+      background: var(--surface-3);
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .vt-body a {
+      color: var(--text);
+      text-decoration: underline;
+      margin-left: 4px;
+    }
+
+    .finale-links {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .finale-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .finale-links a:hover { color: var(--text); }
+
+    /* Лайтбокс */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(23, 27, 32, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 88vh;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .float-chip { display: none; }
+      .walk-grid { grid-template-columns: 1fr; gap: 24px; }
+      .sticky-stage-wrap { position: relative; top: 0; order: -1; }
+      .chapters { gap: 20px; padding: 20px 0; }
+      .chapter { opacity: 1; transform: none; }
+      .parallax-cards { grid-template-columns: 1fr; }
+      .finale-card { padding: 36px 22px; }
+    }
+    .vt-toggle { list-style: none; gap: .75rem; }
+    .vt-toggle::-webkit-details-marker { display: none; }
+    .vt-box { border-inline-start: 2px solid var(--accent); }
+    .vt-body code { overflow-wrap: anywhere; }
+    .stage-picker { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+    .stage-picker button, .lightbox-close {
+      color: var(--text); background: var(--surface-2); border: 1px solid var(--surface-3);
+      padding: .45rem .7rem; border-radius: .4rem; cursor: pointer; font: inherit;
+    }
+    .stage-picker button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .lightbox[open] { display: grid; place-content: center; border: 0; width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
+    .lightbox::backdrop { background: #171B20eb; }
+    .lightbox-close { position: absolute; inset: .75rem .75rem auto auto; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .finale-meta { overflow-wrap: anywhere; }
+    @media (max-width: 520px) {
+      .hud-header { padding-inline: 12px; }
+      .hud-brand, .hud-right { padding-inline: 8px; gap: 5px; }
+      .hud-jump { padding-inline: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .chapter, .finale-card { opacity: 1 !important; transform: none !important; }
+    }
+    @media (scripting: none) {
+      .chapter, .finale-card { opacity: 1; transform: none; }
+    }
+    .hero-title { color: var(--accent); }
+    .hero-title span { color: var(--text); }
+    .paw-emblem img { display: block; width: 48px; height: 48px; object-fit: contain; }
+    .scroll-progress { background: var(--accent); }
+    .hud-jump:hover, .stage-picker button:hover { background: var(--hover); }
+    .lang-btn.active, .stage-picker button[aria-pressed="true"], .cta-download {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .cta-download:hover { background: var(--muted); }
+    .vt-toggle:hover, .lightbox-close:hover { background: var(--hover); }
+    .finale-links a:hover, .vt-body a { color: var(--accent); }
+    .stage-screen { perspective: 800px; }
+    .stage-screen img.visible { transform: translateY(var(--screen-offset, 0px)) scale(1.015); }
+    @media (max-width: 960px), (prefers-reduced-motion: reduce) {
+      .stage-screen img.visible { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+<header class="hud-header">
+    <a href="#top" class="hud-brand">
+      <span>eFur Desktop</span>
+    </a>
+
+    <div class="hud-right">
+      <a href="#download" class="hud-jump" data-i18n="hud_dl">Скачать ↓</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. ВХОД -->
+    <section class="hero-stage">
+      <div class="float-chip chip-1" data-parallax="-0.16">Безопасное · Сомнительное · Откровенное</div>
+      <div class="float-chip chip-2" data-parallax="0.14">Windows 10 / 11 · x64</div>
+      <div class="float-chip chip-3" data-parallax="-0.1">← / → Медиа 2 / 3</div>
+      <div class="float-chip chip-4" data-parallax="0.18">WINDOWS x64</div>
+
+      <div class="paw-emblem" id="hero-paw">
+        <img src="./assets/paw.png" width="48" height="48" alt="" />
+      </div>
+
+      <div class="hero-kicker" data-i18n="hero_kicker">Неофициальный клиент для Windows</div>
+      <h1 class="hero-title" id="hero-title">eFur <span>Desktop.</span></h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Лента, чаты, комментарии и просмотр медиа в одном окне. Листайте вниз, чтобы посмотреть устройство клиента.
+      </p>
+
+      <div class="scroll-cue">
+        <div class="wheel-track"></div>
+        <span data-i18n="scroll_cue">Листайте вниз</span>
+      </div>
+    </section>
+
+    <!-- 2. ПРОХОДКА -->
+    <section class="walkthrough container" id="walkthrough">
+      <div class="walk-grid">
+        <div class="chapters">
+          <article class="chapter active" data-step="0">
+            <div class="chapter-step" data-i18n="ch1_step">01 · Профиль и навигация</div>
+            <h2 data-i18n="ch1_title">Весь eFur под рукой в одном боковом меню</h2>
+            <p data-i18n="ch1_desc">
+              Отслеживаемое, Новое, Тренды, Поиск, Чаты и Уведомления собраны в чистой боковой панели. Профиль отображает баннер, счётчики и сохраняет переносы строк в описании.
+            </p>
+            <div class="chapter-tags">
+              <span>@fixture</span>
+              <span data-i18n="ch1_t1">Счётчики подписок</span>
+              <span data-i18n="ch1_t2">Переключатель рейтинга</span>
+            </div>
+          </article>
+
+          <article class="chapter" data-step="1">
+            <div class="chapter-step" data-i18n="ch2_step">02 · Лента и медиа</div>
+            <h2 data-i18n="ch2_title">Просмотрщик постов и галерей</h2>
+            <p data-i18n="ch2_desc">
+              Раздел «Новое» позволяет листать публикации и изображения стрелками с индикатором позиции (2 / 3), а кнопка «+» сразу открывает создание нового поста.
+            </p>
+            <div class="chapter-tags">
+              <span>← / →</span>
+              <span>2 / 3</span>
+              <span data-i18n="ch2_t1">Без лишних вкладок</span>
+            </div>
+          </article>
+
+          <article class="chapter" data-step="2">
+            <div class="chapter-step" data-i18n="ch3_step">03 · Комментарии</div>
+            <h2 data-i18n="ch3_title">Обсуждения и ответы в один клик</h2>
+            <p data-i18n="ch3_desc">
+              Чистый режим чтения комментариев с датами, иерархией веток и формой публикации ответа прямо под постом.
+            </p>
+            <div class="chapter-tags">
+              <span data-i18n="ch3_t1">Быстрый ответ</span>
+              <span data-i18n="ch3_t2">Ветки диалогов</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="sticky-stage-wrap">
+          <div class="stage-frame" id="stage-frame" role="button" tabindex="0" aria-labelledby="stage-label zoom-note">
+            <div class="stage-screen">
+              <img id="img-0" class="visible" src="./assets/profile-0204.png" alt="Профиль eFur Desktop" />
+              <img id="img-1" src="./assets/feed-0204.png" alt="Лента Новое eFur Desktop" />
+              <img id="img-2" src="./assets/comments-0204.png" alt="Комментарии eFur Desktop" />
+              <div class="stage-fallback" id="stage-fallback" data-i18n="image_missing">
+                Скриншот недоступен
+              </div>
+            </div>
+            <div class="stage-footer-bar">
+              <span id="stage-label">01 / Мой профиль</span>
+              <span id="zoom-note" data-i18n="zoom_note">Клик — во весь экран</span>
+            </div>
+          </div>
+          <div class="stage-picker" role="group" aria-label="Screenshots">
+            <button type="button" data-screen="0" aria-pressed="true" data-i18n="screen_profile">Профиль</button>
+            <button type="button" data-screen="1" aria-pressed="false" data-i18n="screen_feed">Лента</button>
+            <button type="button" data-screen="2" aria-pressed="false" data-i18n="screen_comments">Комментарии</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ДЕТАЛИ С ПАРАЛЛАКСОМ -->
+    <section class="details-band container">
+      <div class="band-header" data-parallax="-0.035">
+        <h2 data-i18n="det_title">Сделано для десктопа</h2>
+        <p data-i18n="det_sub">Ничего лишнего — только быстрый доступ к ленте и общению.</p>
+      </div>
+
+      <div class="parallax-cards">
+        <div class="p-card" data-parallax="-0.06">
+          
+          <h3 data-i18n="pc1_t">Отдельное окно</h3>
+          <p data-i18n="pc1_d">Не теряется среди десятков открытых вкладок браузера. Запустил с рабочего стола — и сразу в ленте.</p>
+        </div>
+
+        <div class="p-card" data-parallax="0.04">
+          
+          <h3 data-i18n="pc2_t">Черновики публикаций</h3>
+          <p data-i18n="pc2_d">Сохраняйте незаконченные посты с вложениями и возвращайтесь к ним, когда будете готовы продолжить.</p>
+
+        </div>
+
+        <div class="p-card" data-parallax="0.11">
+          
+          <h3 data-i18n="pc3_t">Релизы на GitHub</h3>
+          <p data-i18n="pc3_d">Все сборки выходят на GitHub. Можно посмотреть исходный код, список изменений и сообщить об ошибке.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ФИНАЛ — СКАЧАТЬ -->
+    <section class="finale" id="download">
+      <div class="finale-card" id="finale-card">
+        <div class="finale-badge" id="finale-ver">WINDOWS x64</div>
+        <h2 data-i18n="fin_title">Скачать eFur Desktop</h2>
+        <p class="sub" data-i18n="fin_sub">
+          Актуальная сборка готова к запуску на Windows 10 и 11.
+        </p>
+
+        <a id="cta-download" href="https://github.com/e24x5-Fox/efur-desktop/releases/latest" class="cta-download">
+          <span data-i18n="fin_btn">Скачать для Windows</span>
+          <span>↓</span>
+        </a>
+
+        <div class="finale-meta" id="finale-file"></div>
+
+        <details class="vt-box" id="vt-box">
+          <summary class="vt-toggle">
+            <span data-i18n="vt_ok">VirusTotal · 1 срабатывание из 68</span>
+            <span style="color: var(--muted); font-size: 12px;" data-i18n="vt_more">Детали ▾</span>
+          </summary>
+          <div class="vt-body">
+            <span data-i18n="vt_desc">Проверен EXE версии 0.20.4. Срабатывание Zillya:</span>
+            <code>Trojan.AgentAGen.Win64.28290</code>.
+            <a id="vt-link" href="https://www.virustotal.com/gui/file/d15120168b21add54207407cfadea92071a5ac6199592543f5fe5ca7a05c6465" target="_blank" rel="noopener" data-i18n="vt_open">Открыть отчёт ↗</a>
+          </div></details>
+
+        <div class="finale-links">
+          <a id="gh-repo" href="#" target="_blank" rel="noopener">GitHub</a>
+          <a id="gh-rel" href="#" target="_blank" rel="noopener">Releases</a>
+          <a href="#top" data-i18n="back_top">Наверх ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot"><button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <img id="lb-img" alt="" />
+  </dialog>
+
+  <script>
+    const CONFIG = {
+      githubUrl: "https://github.com/e24x5-Fox/efur-desktop"
+    };
+
+    const I18N = {
+      ru: {
+        hud_dl: "Скачать ↓",
+        hero_kicker: "Неофициальный клиент для Windows",
+        hero_sub: "Лента, чаты, комментарии и просмотр медиа в одном окне. Листайте вниз, чтобы посмотреть устройство клиента.",
+        scroll_cue: "Листайте вниз",
+        ch1_step: "01 · Профиль и навигация",
+        ch1_title: "Весь eFur под рукой в одном боковом меню",
+        ch1_desc: "Отслеживаемое, Новое, Тренды, Поиск, Чаты и Уведомления собраны в чистой боковой панели. Профиль отображает баннер, счётчики и сохраняет переносы строк в описании.",
+        ch1_t1: "Счётчики подписок",
+        ch1_t2: "Переключатель рейтинга",
+        ch2_step: "02 · Лента и медиа",
+        ch2_title: "Просмотрщик постов и галерей",
+        ch2_desc: "Раздел «Новое» позволяет листать публикации и изображения стрелками с индикатором позиции (2 / 3), а кнопка «+» сразу открывает создание нового поста.",
+        ch2_t1: "Без лишних вкладок",
+        ch3_step: "03 · Комментарии",
+        ch3_title: "Обсуждения и ответы в один клик",
+        ch3_desc: "Чистый режим чтения комментариев с датами, иерархией веток и формой публикации ответа прямо под постом.",
+        ch3_t1: "Быстрый ответ",
+        ch3_t2: "Ветки диалогов",
+        zoom_note: "Клик — во весь экран",
+        det_title: "Сделано для десктопа",
+        det_sub: "Ничего лишнего — только быстрый доступ к ленте и общению.",
+        pc1_t: "Отдельное окно",
+        pc1_d: "Не теряется среди десятков открытых вкладок браузера. Запустил с рабочего стола — и сразу в ленте.",
+        pc2_t: "Черновики публикаций",
+        pc2_d: "Сохраняйте незаконченные посты с вложениями и возвращайтесь к ним, когда будете готовы продолжить.",
+        pc3_t: "Релизы на GitHub",
+        pc3_d: "Все сборки выходят на GitHub. Можно посмотреть исходный код, список изменений и сообщить об ошибке.",
+        r_safe: "Безопасное",
+        r_q: "Сомнительное",
+        r_nsfw: "Откровенное",
+        fin_title: "Скачать eFur Desktop",
+        fin_sub: "Актуальная сборка готова к запуску на Windows 10 и 11.",
+        fin_btn: "Скачать для Windows",
+        vt_ok: "VirusTotal · 1 срабатывание из 68",
+        vt_more: "Детали ▾",
+        vt_desc: "Проверен EXE версии 0.20.4. Срабатывание Zillya:",
+        vt_open: "Открыть отчёт ↗",
+        back_top: "Наверх ↑", screen_profile: "Профиль", screen_feed: "Лента", screen_comments: "Комментарии", image_missing: "Скриншот недоступен", releases: "Релизы GitHub"
+      },
+      en: {
+        hud_dl: "Download ↓",
+        hero_kicker: "Unofficial Windows Client",
+        hero_sub: "Feed, chats, comments and media viewer in one window. Scroll down to explore the walkthrough.",
+        scroll_cue: "Scroll down to explore",
+        ch1_step: "01 · Profile & Navigation",
+        ch1_title: "All of eFur within reach in one sidebar",
+        ch1_desc: "Following, New, Trends, Search, Chats and Notifications live in a clean sidebar. Profiles keep line breaks intact alongside banner art and stats.",
+        ch1_t1: "Follower counters",
+        ch1_t2: "Rating toggle",
+        ch2_step: "02 · Feed & Media",
+        ch2_title: "Post and gallery viewer",
+        ch2_desc: "Flip through the 'New' feed and media galleries with arrow controls and position counters (2 / 3), or hit '+' to publish right away.",
+        ch2_t1: "Zero tab clutter",
+        ch3_step: "03 · Comments",
+        ch3_title: "Clean comment threads & quick replies",
+        ch3_desc: "Distraction-free comment view with timestamps, clear hierarchy and an inline reply composer.",
+        ch3_t1: "One-click reply",
+        ch3_t2: "Threaded discussions",
+        zoom_note: "Click to expand",
+        det_title: "Built for desktop",
+        det_sub: "No clutter — just fast access to art and conversations.",
+        pc1_t: "Dedicated Window",
+        pc1_d: "Never lose eFur among 30 browser tabs again. Launch straight from your desktop.",
+        pc2_t: "Post drafts",
+        pc2_d: "Save unfinished posts with attachments and pick up where you left off.",
+        pc3_t: "GitHub Releases",
+        pc3_d: "Every release is hosted on GitHub with source code, changelogs and issue tracking.",
+        r_safe: "Safe",
+        r_q: "Questionable",
+        r_nsfw: "Explicit",
+        fin_title: "Download eFur Desktop",
+        fin_sub: "Latest build ready for Windows 10 and 11.",
+        fin_btn: "Download for Windows",
+        vt_ok: "VirusTotal · 1 detection out of 68",
+        vt_more: "Details ▾",
+        vt_desc: "Tested EXE: v0.20.4. Zillya detection:",
+        vt_open: "View report ↗",
+        back_top: "Back to top ↑", screen_profile: "Profile", screen_feed: "Feed", screen_comments: "Comments", image_missing: "Screenshot unavailable", releases: "GitHub releases"
+      }
+    };
+
+    const LABELS = {
+      ru: ["01 / Мой профиль", "02 / Лента «Новое» и медиа", "03 / Комментарии"],
+      en: ["01 / Profile", "02 / New Feed & Media", "03 / Comments"]
+    };
+
+    const screenshots = {
+      ru: ["profile-0204.png", "feed-0204.png", "comments-0204.png"],
+      en: ["profile-0204-en.png", "feed-0204-en.png", "comments-0204-en.png"]
+    };
+    const byId = id => document.getElementById(id);
+    const screenImgs = [...document.querySelectorAll(".stage-screen img")];
+    const chapters = [...document.querySelectorAll(".chapter")];
+    const screenButtons = [...document.querySelectorAll("[data-screen]")];
+    const stage = byId("stage-frame");
+    const lb = byId("lightbox");
+    const lbImg = byId("lb-img");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = matchMedia("(min-width: 961px)");
+    const parallax = [...document.querySelectorAll("[data-parallax]")];
+    const translations = [...document.querySelectorAll("[data-i18n]")];
+    const languageButtons = [...document.querySelectorAll(".lang-btn")];
+    let currentLang = "ru";
+    let activeStep = 0;
+    let release = null;
+    let smoothY = Math.max(0, window.scrollY);
+    let frame = 0;
+    const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+    const stageWrap = stage.closest(".sticky-stage-wrap");
+    const pointer = { x: 0, y: 0, smoothX: 0, smoothY: 0 };
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const ease = (from, to, factor, deadZone) => Math.abs(to - from) <= deadZone ? to : from + (to - from) * factor;
+
+    function selectScreen(step) {
+      activeStep = step;
+      chapters.forEach((element, index) => element.classList.toggle("active", index === step));
+      screenImgs.forEach((element, index) => {
+        element.classList.toggle("visible", index === step);
+        element.setAttribute("aria-hidden", String(index !== step));
+      });
+      screenButtons.forEach((element, index) => element.setAttribute("aria-pressed", String(index === step)));
+      byId("stage-label").textContent = LABELS[currentLang][step];
+      byId("stage-fallback").style.display = screenImgs[step].dataset.failed ? "block" : "";
+    }
+
+    function renderDownload() {
+      const current = I18N[currentLang];
+      byId("cta-download").href = release?.asset.browser_download_url ?? CONFIG.githubUrl + "/releases/latest";
+      byId("cta-download").querySelector("[data-i18n]").textContent = release ? current.fin_btn : current.releases;
+      byId("finale-ver").textContent = release ? "WINDOWS x64 · " + release.tag_name : "WINDOWS x64";
+      byId("finale-file").textContent = release?.asset.name ?? "";
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      translations.forEach(element => {
+        const label = I18N[lang][element.dataset.i18n];
+        if (label) element.textContent = label;
+      });
+      languageButtons.forEach(button => {
+        const active = button.dataset.lang === lang;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      const descriptions = lang === "ru" ? ["Профиль", "Лента", "Комментарии"] : ["Profile", "Feed", "Comments"];
+      screenImgs.forEach((img, index) => {
+        img.alt = "eFur Desktop · " + descriptions[index];
+        const src = "./assets/" + screenshots[lang][index];
+        if (img.getAttribute("src") === src) return;
+        delete img.dataset.failed;
+        img.src = src;
+      });
+      lb.setAttribute("aria-label", lang === "ru" ? "Скриншот" : "Screenshot");
+      lb.querySelector("button").setAttribute("aria-label", lang === "ru" ? "Закрыть" : "Close");
+      selectScreen(activeStep);
+      renderDownload();
+    }
+
+    function paint() {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      const animate = !reduced.matches;
+      const wide = desktop.matches;
+      smoothY = animate ? ease(smoothY, y, 0.14, 0.5) : y;
+      const usePointer = animate && wide && finePointer.matches;
+      pointer.smoothX = usePointer ? ease(pointer.smoothX, pointer.x, 0.18, 0.01) : 0;
+      pointer.smoothY = usePointer ? ease(pointer.smoothY, pointer.y, 0.18, 0.01) : 0;
+      const limit = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      byId("scroll-progress").style.transform = 'scaleX(' + clamp(smoothY / limit, 0, 1) + ')';
+
+      const heroY = Math.min(smoothY, 500);
+      const drift = wide ? 1 : 0.55;
+      const translate = (element, distance) => { element.style.translate = animate ? '0 ' + distance + 'px' : ""; };
+      translate(byId("hero-title"), heroY * 0.16 * drift);
+      translate(document.querySelector(".hero-sub"), heroY * 0.075 * drift);
+      translate(document.querySelector(".hero-kicker"), heroY * 0.115 * drift);
+      byId("hero-paw").style.transform = animate
+        ? 'translateY(' + (heroY * 0.21 * drift) + 'px) rotate(' + (heroY * 0.028 * drift) + 'deg)'
+        : "";
+
+      for (const element of parallax) {
+        const bounds = element.getBoundingClientRect();
+        const previous = parseFloat(element.style.translate.split(" ")[1]) || 0;
+        const center = bounds.top + bounds.height / 2 - previous - window.innerHeight / 2;
+        const offset = clamp(center + y - smoothY, -420, 420);
+        translate(element, offset * Number(element.dataset.parallax) * drift);
+      }
+
+      if (wide) {
+        const walk = byId("walkthrough").getBoundingClientRect();
+        const travel = Math.max(1, walk.height - window.innerHeight);
+        const progress = clamp((-walk.top + y - smoothY) / travel, 0, 1);
+        const phase = progress * 2 - 1;
+        const tiltX = 2 * (1 - 2 * Math.abs(phase)) - pointer.smoothY * 4;
+        const tiltY = phase * 7 + pointer.smoothX * 5;
+        stage.style.transform = animate ? 'rotateY(' + tiltY + 'deg) rotateX(' + tiltX + 'deg)' : "";
+        stage.style.setProperty("--screen-offset", animate ? (phase * 5 - pointer.smoothY * 3) + "px" : "0px");
+        const midpoint = window.innerHeight * 0.48;
+        const step = chapters.findIndex(element => {
+          const bounds = element.getBoundingClientRect();
+          return bounds.top <= midpoint && bounds.bottom >= midpoint * 0.5;
+        });
+        if (step >= 0 && step !== activeStep) selectScreen(step);
+      } else {
+        stage.style.transform = ""; stage.style.removeProperty("--screen-offset");
+      }
+      const finale = byId("finale-card");
+      if (finale.getBoundingClientRect().top < window.innerHeight * 0.85) finale.classList.add("revealed");
+      if (smoothY !== y || (usePointer && (pointer.smoothX !== pointer.x || pointer.smoothY !== pointer.y))) queuePaint();
+    }
+
+    function queuePaint() {
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+
+    function openScreenshot() {
+      const image = screenImgs[activeStep];
+      if (!image.complete || !image.naturalWidth) return;
+      lbImg.src = image.src;
+      lbImg.alt = image.alt;
+      lb.showModal();
+    }
+
+    byId("gh-repo").href = CONFIG.githubUrl;
+    byId("gh-rel").href = CONFIG.githubUrl + "/releases";
+    for (const image of screenImgs) {
+      const markFailed = () => {
+        image.dataset.failed = "true";
+        if (image === screenImgs[activeStep]) selectScreen(activeStep);
+      };
+      image.addEventListener("error", markFailed);
+      if (image.complete && !image.naturalWidth) markFailed();
+    }
+    let savedLanguage;
+    try { savedLanguage = localStorage.getItem("efur-lang"); } catch {}
+    setLanguage(Object.hasOwn(I18N, savedLanguage) ? savedLanguage : (navigator.language.startsWith("ru") ? "ru" : "en"));
+    for (const button of languageButtons) {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+        try { localStorage.setItem("efur-lang", currentLang); } catch {}
+      });
+    }
+    for (const button of screenButtons) {
+      button.addEventListener("click", () => selectScreen(Number(button.dataset.screen)));
+    }
+    stageWrap.addEventListener("pointermove", event => {
+      if (!finePointer.matches || reduced.matches || event.pointerType !== "mouse") return;
+      const bounds = stageWrap.getBoundingClientRect();
+      pointer.x = clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1);
+      pointer.y = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1);
+      queuePaint();
+    });
+    stageWrap.addEventListener("pointerleave", () => {
+      pointer.x = pointer.y = 0;
+      queuePaint();
+    });
+    stage.addEventListener("click", openScreenshot);
+    stage.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openScreenshot();
+      }
+    });
+    lb.querySelector("button").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", event => { if (event.target === lb) lb.close(); });
+    window.addEventListener("scroll", queuePaint, { passive: true });
+    window.addEventListener("resize", queuePaint);
+    reduced.addEventListener("change", queuePaint);
+    finePointer.addEventListener("change", queuePaint);
+    queuePaint();
+
+    fetch("https://api.github.com/repos/e24x5-Fox/efur-desktop/releases/latest", { signal: AbortSignal.timeout(6000) })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (!data || data.draft || data.prerelease) return;
+        const asset = (data.assets ?? []).find(item =>
+          /^efur-desktop-.*-windows-x64\.exe$/i.test(item.name) &&
+          /^https:\/\/github\.com\/e24x5-Fox\/efur-desktop\/releases\/download\//i.test(item.browser_download_url)
+        );
+        if (!asset) return;
+        release = { ...data, asset };
+        renderDownload();
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
